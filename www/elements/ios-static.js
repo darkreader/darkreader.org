@@ -27,9 +27,14 @@ const htmlText = `
 </div>
 <section class="o" style="display: none">
     <a class="offer-link" href="${safariURL}" target="_blank" rel="noopener">
+        <!--
         <div class="offer-1">Christmas Offer</div>
         <div class="offer-2">Only for <strong>$1.99</strong><span class="vat"> (+VAT)</span></div>
         <div class="offer-3">between <strong>Dec 23</strong> and <strong>Jan 3</strong></div>
+        -->
+        <div class="offer-1">Thanksgiving Offer</div>
+        <div class="offer-2">Only for <strong>$1.99</strong><span class="vat"> (+VAT)</span></div>
+        <div class="offer-3">until <strong>November 30</strong></div>
     </a>
 </section>
 <section class="i">
