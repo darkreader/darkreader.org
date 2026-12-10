@@ -4,7 +4,7 @@
     if (navigator.userAgent.includes('Edg') && navigator.userAgent.includes('Mobile')) {
         const script = document.getElementById('edge-message-script');
         const paragraph = document.createElement('blockquote');
-        paragraph.textContent = 'Microsoft Edgeをご利用の皆様へ。ブラウザ内蔵のダークモードがDark Readerの動作に干渉します。［メニュー］→［設定］→［外観］→［すべてのWebページをダークテーマにする］へ進み、有効になっている場合はクリックして無効にしてください。';
+        paragraph.textContent = 'Microsoft Edgeをご利用の皆様へ。ブラウザ内蔵のダークモードがDark Readerの動作に干渉します。［メニュー］→［設定］→［外観］→［すべてのWebページをダークテーマにする］へ進み、有効になっている場合はタップして無効にしてください。';
         script.parentElement.insertBefore(paragraph, script);
     }
 </script>
@@ -30,8 +30,8 @@
 
 <h2 id="video" class="text-highlight">動画クイックガイド</h2>
 
-- <a target="_blank" rel="noopener" data-s="dryt-help-text" href="https://www.youtube.com/watch?v=849mznBKmIQ">動画ガイド</a>
-- <a target="_blank" rel="noopener" data-s="dryt-help-text" href="https://www.youtube.com/shorts/9nQjBBe8K44">動画ガイド（モバイルアプリ版）</a>
+- <a target="_blank" rel="noopener" data-s="dryt-help-text" href="https://www.youtube.com/watch?v=849mznBKmIQ">1分でわかる動画ガイド</a>
+- <a target="_blank" rel="noopener" data-s="dryt-help-text" href="https://www.youtube.com/shorts/9nQjBBe8K44">30秒でわかる動画ガイド（モバイルアプリ版）</a>
 
 <blockquote class="pie-help">
     <p>
@@ -57,7 +57,7 @@
 - **サイト切替**ボタンは、現在のサイトを除外リストに追加（またはリストから削除）します。
 - **オン/オフ**スイッチは、拡張機能を有効または無効にします。
 - ボタンの下にあるリンクをクリックすると、拡張機能の**ホットキーを変更**できます。
-- 注：切替ボタンがグレー表示になっている場合は、現在のページへのスクリプト挿入がブラウザによって制限されていることを意味します。
+- 注：切替ボタンがグレー表示になっている場合は、ブラウザによって現在のページへのスクリプト挿入が制限されているためです。
 
 
 <h2 id="filter-settings">フィルタ設定</h2>
@@ -80,18 +80,18 @@
 
 <img src="/images/help/darkreader-site-list.png" alt="サイトリスト" style="width: 15rem;" loading="lazy" />
 
-- リストに記載したWebサイトでのみDark Readerを動作させたい場合は、**反転リスト**を使用します。
-- **非反転リスト**を選択すると、リストに記載したWebサイトでは拡張機能が動作しなくなります。
+- リストに記載したWebサイトでのみDark Readerを動作させたい場合は、**リストのみ適用**を使用します。
+- **リストは除外**を選択すると、リストに記載したWebサイトでは拡張機能が動作しなくなります。
 - 指定可能なパターン例: `google.com, mail.google.com, google.*, google.com/maps` など。
 - 正規表現もサポートされています。`/www\.google\..*/` のように、前後に `/` を付けて記述してください。
-- （[上部セクション](#top-section)にある）**切替**ボタンをクリックすると、現在のサイトがこのリストに追加されます。
+- [上部セクション](#top-section)にある**サイト切替**ボタンをクリックすると、現在のサイトがこのリストに追加されます。
 
 <h2 id="more-tab">［その他］タブ</h2>
 
 <img src="/images/help/darkreader-more-tab.png" alt="［その他］タブ" style="width: 15rem;" loading="lazy" />
 
 - リストから**フォントを選択**し（Firefoxの場合はフォント名を入力）、**チェックボックス**をクリックします。
-- **文字の縁取り**を調整します。
+- **文字の太さ**を調整します。
 - **テーマ生成モード**を選択します。
 
 
@@ -163,14 +163,14 @@ CSSセレクタに詳しい方は、サイトのフィルタリングを修正�
 
 #### 新しいタブを開くときやWebサイトへ移動するときに画面が一瞬白く点滅します
 
-Webサイトを読み込む前、ブラウザは既定でテーマの背景色を表示します。
+Webサイトを読み込む前は、ブラウザの既定のテーマ背景色が表示されます。
 ブラウザの設定でダークテーマを選択してください。
 
 #### 拡張機能がまったく動作しません
 
 ブラウザを最新版に更新してください。
 Dark Readerのアイコンをクリックし、右上のボタンが**オン**になっていること、および**サイト切替**で現在のサイトが除外されていないことを確認してください。
-**サイトリスト**タブを開き、**非反転リスト**が選択されていることを確認してください。
+**サイトリスト**タブを開き、**リストは除外**が選択されていることを確認してください。
 それでも解決しない場合は重大な不具合が発生している可能性がありますので、メールでお問い合わせください。
 
 #### Webサイトの表示が崩れる、または動作が重いです
