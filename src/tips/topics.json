@@ -1,66 +1,82 @@
 [
     {
         "id": "mobile",
-        "title": "How to install Dark Reader for mobile devices"
+        "title": "How to install Dark Reader for mobile devices",
+        "description": "Install Dark Reader on your phone or tablet: iPhone and iPad from the App Store, Android through Microsoft Edge or Firefox. Step-by-step setup."
     },
     {
         "id": "safari-adaptive-dark-mode",
-        "title": "Safari 27.3 Adaptive Dark Mode not working? Here's the fix"
+        "title": "Safari 27.3 Adaptive Dark Mode not working? Here's the fix",
+        "description": "Safari's Adaptive Dark Mode making sites hard to read? Turn it off for one site or everywhere, or use Dark Reader for Safari for a theme you can adjust."
     },
     {
         "id": "dark-mode-for-developers",
-        "title": "How to adopt your website for Adaptive Dark Mode and Dark Reader"
+        "title": "How to adopt your website for Adaptive Dark Mode and Dark Reader",
+        "description": "Make your site work with Safari's Adaptive Dark Mode and the Dark Reader extension using prefers-color-scheme and the color-scheme meta tag."
     },
     {
         "id": "safari-adaptive-dark-mode-colors",
-        "title": "How to change the dark mode colors in Safari"
+        "title": "How to change the dark mode colors in Safari",
+        "description": "Adaptive Dark Mode has no color settings. See how to choose your own background and text colors for dark mode in Safari with Dark Reader."
     },
     {
         "id": "activation",
-        "title": "How to activate Dark Reader payment"
+        "title": "How to activate Dark Reader payment",
+        "description": "How to activate your Dark Reader payment and unlock the features you bought, with simple steps to restore access."
     },
     {
         "id": "activate-v5-preview",
-        "title": "Activating new features preview"
+        "title": "Activating new features preview",
+        "description": "Turn on the preview of new Dark Reader features and try the latest version before it is released."
     },
     {
         "id": "youtube-dark-mode",
-        "title": "How to enable YouTube's dark mode"
+        "title": "How to enable YouTube's dark mode",
+        "description": "Enable dark mode on YouTube in your account settings, or use Dark Reader to darken YouTube and every other website."
     },
     {
         "id": "facebook-dark-mode",
-        "title": "How to enable Facebook's dark mode"
+        "title": "How to enable Facebook's dark mode",
+        "description": "Turn on Facebook's dark mode from the Display settings, or use Dark Reader to apply a dark theme across the whole web."
     },
     {
         "id": "wikipedia-dark-mode",
-        "title": "How to enable Wikipedia's dark mode"
+        "title": "How to enable Wikipedia's dark mode",
+        "description": "Enable dark mode on Wikipedia, or use Dark Reader to read Wikipedia and any website with a comfortable dark theme."
     },
     {
         "id": "reddit-dark-mode",
-        "title": "How to enable Reddit's dark mode"
+        "title": "How to enable Reddit's dark mode",
+        "description": "Switch Reddit to dark mode in its settings, or use Dark Reader to darken Reddit and every website you visit."
     },
     {
         "id": "reset-settings",
-        "title": "How to reset the settings"
+        "title": "How to reset the settings",
+        "description": "How to reset Dark Reader to its default settings and start fresh if something is not working as expected."
     },
     {
         "id": "disable-change-theme-ff",
-        "title": "How to disable Theme Change in Firefox"
+        "title": "How to disable Theme Change in Firefox",
+        "description": "Stop Firefox from changing its browser theme with Dark Reader. How to disable the Theme Change option."
     },
     {
         "id": "ui-errors",
-        "title": "How to check for UI errors (Firefox)"
+        "title": "How to check for UI errors (Firefox)",
+        "description": "How to check Dark Reader for UI errors in Firefox and report them so the problem can be fixed."
     },
     {
         "id": "console-err-ff",
-        "title": "How to check for errors in Firefox console"
+        "title": "How to check for errors in Firefox console",
+        "description": "How to open the Firefox console, find Dark Reader errors, and share them with the team for a fix."
     },
     {
         "id": "configure-toggle-automation",
-        "title": "How to configure Automation and Site Toggling"
+        "title": "How to configure Automation and Site Toggling",
+        "description": "Set up Dark Reader automation and site toggling: schedule dark mode by time or system setting, and enable it per site."
     },
     {
         "id": "restore-site-list-v4-9-69",
-        "title": "How to restore a missing Site List after v4.9.69 update"
+        "title": "How to restore a missing Site List after v4.9.69 update",
+        "description": "Lost your Site List after the Dark Reader v4.9.69 update? How to restore your saved sites and settings."
     }
 ]

@@ -11,13 +11,14 @@ function replace(text, find, replace) {
 async function writeTopic() {
     const template = await fs.readFile('src/tips/topic.html', {encoding: 'utf8'});
 
-    async function writeTopic({id, title}) {
+    async function writeTopic({id, title, description}) {
         const markdown = await fs.readFile(`src/tips/topics/${id}.md`, {encoding: 'utf8'});
         const contentHTML = marked(markdown);
 
         let result = template;
         result = replace(result, '$ID', id);
         result = replace(result, '$TITLE', title);
+        result = replace(result, '$DESCRIPTION', description || '');
         result = replace(result, '$CONTENT', contentHTML);
         await fs.outputFile(`www/tips/${id}/index.html`, result, {encoding: 'utf8'});
     }
