@@ -85,7 +85,7 @@ With Dark Reader you can:
 
 - Adjust brightness, contrast and sepia
 - Turn it on or off for individual sites
-- Set any background and text colors, or use a ready-made preset
+- [Set any background and text colors](/tips/safari-adaptive-dark-mode-colors/), or pick one of the designed color schemes
 
 It's available for iPhone, iPad and Mac.
 
@@ -111,6 +111,11 @@ Start with Adaptive Dark Mode — it's built in and free. If some sites still lo
 ### Does Dark Reader work on iPhone and iPad?
 
 Yes. Dark Reader for Safari is available on iPhone, iPad and Mac.
+
+## Related
+
+- [How to change the dark mode colors in Safari](/tips/safari-adaptive-dark-mode-colors/)
+- [How to adopt your website for Adaptive Dark Mode and Dark Reader](/tips/dark-mode-for-developers/)
 
 <style>
     darkreader-ios-static,

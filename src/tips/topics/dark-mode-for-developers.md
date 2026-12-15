@@ -35,6 +35,8 @@
 
 Browsers and extensions now darken pages on their own — Safari's **Adaptive Dark Mode** and the **Dark Reader** extension among them. When your site ships its own dark theme, you decide how it looks. When it doesn't, an automatic filter decides for you, and the result can be inconsistent. Here's how to take control for both.
 
+*Just browsing, not building a site? See [Safari Adaptive Dark Mode not working? Here's the fix](/tips/safari-adaptive-dark-mode/).*
+
 ## 1. Ship a real dark theme
 
 Define your colors as variables and override them inside a `prefers-color-scheme: dark` media query:
@@ -111,6 +113,11 @@ Add `<meta name="color-scheme" content="dark">` to the page head. It tells Dark 
 ### Will my dark theme turn off Safari's Adaptive Dark Mode?
 
 When your site declares a dark theme through `prefers-color-scheme` and `color-scheme`, automatic darkening defers to it, so visitors see the theme you designed rather than a filtered version.
+
+## Related
+
+- [Safari 27.3 Adaptive Dark Mode not working? Here's the fix](/tips/safari-adaptive-dark-mode/)
+- [How to change the dark mode colors in Safari](/tips/safari-adaptive-dark-mode-colors/)
 
 <style>
     darkreader-ios-static,

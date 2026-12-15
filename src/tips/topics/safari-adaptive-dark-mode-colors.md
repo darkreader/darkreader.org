@@ -44,6 +44,8 @@ Safari's **Adaptive Dark Mode** darkens websites for you, but it doesn't let you
 
 The built-in feature is automatic by design: it decides the colors for every site so you don't have to. That keeps it simple, but it also means there's no way to make the background a little lighter, warm up the text, or match a palette you prefer. For that, you need a tool that lets you set the colors directly.
 
+If a site looks broken rather than just the wrong color, start with [how to fix Safari's Adaptive Dark Mode](/tips/safari-adaptive-dark-mode/).
+
 ## Set your own background and text colors with Dark Reader
 
 <a href="https://apps.apple.com/us/app/dark-reader-for-safari/id1438243180?platform=iphone&ct=safari-adm-colors" target="_blank"
@@ -77,6 +79,11 @@ No. Adaptive Dark Mode only has On, Off, and Disable for this website — there'
 ### How do I set custom dark mode colors in Safari?
 
 Install Dark Reader for Safari, open it on a page, and in **Settings** set the background and text colors, then adjust the hue, saturation and lightness sliders. You can enable it per site or pick a preset.
+
+## Related
+
+- [Safari 27.3 Adaptive Dark Mode not working? Here's the fix](/tips/safari-adaptive-dark-mode/)
+- [How to adopt your website for Adaptive Dark Mode and Dark Reader](/tips/dark-mode-for-developers/)
 
 <style>
     darkreader-ios-static,
