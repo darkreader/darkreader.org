@@ -111,3 +111,35 @@ Add `<meta name="color-scheme" content="dark">` to the page head. It tells Dark 
 ### Will my dark theme turn off Safari's Adaptive Dark Mode?
 
 When your site declares a dark theme through `prefers-color-scheme` and `color-scheme`, automatic darkening defers to it, so visitors see the theme you designed rather than a filtered version.
+
+<style>
+    darkreader-ios-static,
+    darkreader-ios-side {
+        display: none;
+    }
+
+    /* Hide the support-us donate mascot on this page. */
+    darkreader-donate-mascot {
+        display: none;
+    }
+
+    /* Hide the right-side "buy" block for Safari users (the audience this page
+       sends to the Safari app). @supports (-webkit-hyphens: none) matches Safari
+       and iOS WebKit browsers only. With the side column gone, collapse the grid
+       to a single centered column so the content isn't left-aligned. */
+    @supports (-webkit-hyphens: none) {
+        .page-grid-side {
+            display: none;
+        }
+        .page-grid-body {
+            grid:
+                "v2" auto
+                "header" auto
+                "inside" auto
+                "content" auto
+                "footer" auto
+                / auto;
+            max-width: 40rem;
+        }
+    }
+</style>
