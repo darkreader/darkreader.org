@@ -1,2 +1,4 @@
 User-Agent: *
 Disallow: /404.html
+
+Sitemap: https://darkreader.org/sitemap.xml
