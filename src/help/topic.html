@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="$LOCALE">
+<html lang="$LANG">
 
 <head>
     <meta charset="utf-8" />
     <title>$HELP – Dark Reader</title>
+    <meta name="description" content="$DESCRIPTION" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="shortcut icon" href="/images/icon-256.png" />
+    <link rel="canonical" href="https://darkreader.org/help/$LOCALE/" />
+    $HREFLANG
     <link rel="stylesheet" type="text/css" href="/styles/help-topic.css" />
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#141e24" />
@@ -13,6 +16,7 @@
     <meta property="og:url" content="https://darkreader.org/help/$LOCALE/" />
     <meta property="og:title" content="$HELP – Dark Reader" />
     <meta property="og:image" content="https://darkreader.org/images/darkreader-screenshot-v5-preview.png" />
+    <meta property="og:description" content="$DESCRIPTION" />
     <script>
         if (navigator.userAgent.toLowerCase().includes('android')) {
             document.documentElement.classList.add('android');

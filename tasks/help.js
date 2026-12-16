@@ -3,11 +3,68 @@
 const fs = require('fs-extra');
 const {marked} = require('marked');
 
+/**
+ * @param {string} text
+ * @param {string} find
+ * @param {string} replace
+ * @returns {string}
+ */
 function replace(text, find, replace) {
     return text.split(find).join(replace);
 }
 
+const NOT_LOCALES = new Set(['mobile', 'plus', 'v5']);
+
+/**
+ * @param {string} text
+ * @returns {string}
+ */
+function escapeAttr(text) {
+    return text
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+/**
+ * @param {string} text
+ * @returns {string}
+ */
+function decodeEntities(text) {
+    return text
+        .replace(/&quot;/g, '"')
+        .replace(/&#0?39;/g, "'")
+        .replace(/&#x27;/gi, "'")
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&amp;/g, '&');
+}
+
+/**
+ * @param {string} html
+ * @param {string} fallback
+ * @returns {string}
+ */
+function extractDescription(html, fallback) {
+    let text = decodeEntities(html
+        .replace(/<script[\s\S]*?<\/script>/gi, '')
+        .replace(/<style[\s\S]*?<\/style>/gi, '')
+        .replace(/<[^>]+>/g, ' '))
+        .replace(/\s+/g, ' ')
+        .trim();
+    if (!text) {
+        return fallback;
+    }
+    if (text.length > 160) {
+        text = text.substring(0, 160).replace(/\s+\S*$/, '').trim() + '…';
+    }
+    return text;
+}
+
 async function getTopics() {
+    /** @type {{locale: string, help: string, language: string, topic: string}[]} */
     const topics = [];
 
     const list = await fs.readdir('src/help/topics');
@@ -19,8 +76,13 @@ async function getTopics() {
         const locale = name.substring(0, name.lastIndexOf('.'));
         const markdown = await fs.readFile(`src/help/topics/${locale}.md`, {encoding: 'utf8'});
         const helpLine = markdown.substring(0, markdown.indexOf('\n'));
-        const help = helpLine.match(/^#\s*(.*?)\s*\(/)[1];
-        const language = helpLine.match(/\((.+)\)/)[1];
+        const helpMatch = helpLine.match(/^#\s*(.*?)\s*\(/);
+        const languageMatch = helpLine.match(/\((.+)\)/);
+        if (!helpMatch || !languageMatch) {
+            throw new Error(`Invalid help header in ${locale}.md: "${helpLine}"`);
+        }
+        const help = helpMatch[1];
+        const language = languageMatch[1];
         const topic = markdown.substring(markdown.indexOf('\n', markdown.indexOf('\n') + 1) + 1);
 
         topics.push({locale, help, language, topic});
@@ -34,11 +96,29 @@ async function writeTopics() {
 
     const template = await fs.readFile('src/help/topic.html', {encoding: 'utf8'});
 
+    const hreflangLinks = topics
+        .map(({locale}) => locale)
+        .filter((locale) => !NOT_LOCALES.has(locale))
+        .map((locale) => `<link rel="alternate" hreflang="${locale}" href="https://darkreader.org/help/${locale}/" />`)
+        .concat('<link rel="alternate" hreflang="x-default" href="https://darkreader.org/help/en/" />')
+        .join('\n    ');
+
+    /**
+     * @param {{locale: string, help: string, topic: string}} topic
+     */
     async function writeTopic({locale, help, topic}) {
+        const topicHTML = /** @type {string} */ (marked(topic));
+        const description = escapeAttr(extractDescription(topicHTML, `${help} - Dark Reader`));
+        const hreflang = NOT_LOCALES.has(locale) ? '' : hreflangLinks;
+        const lang = NOT_LOCALES.has(locale) ? 'en' : locale;
+
         let result = template;
+        result = replace(result, '$LANG', lang);
         result = replace(result, '$LOCALE', locale);
         result = replace(result, '$HELP', help);
-        result = replace(result, '$TOPIC', marked(topic));
+        result = replace(result, '$DESCRIPTION', description);
+        result = replace(result, '$HREFLANG', hreflang);
+        result = replace(result, '$TOPIC', topicHTML);
         await fs.outputFile(`www/help/${locale}/index.html`, result, {encoding: 'utf8'});
     }
 
@@ -52,7 +132,11 @@ async function writeIndex() {
 
     const listItemRegex = /\$LIST-ITEM-START([\s\S]*?)\$LIST-ITEM-END/;
     const index = await fs.readFile('src/help/index.html', {encoding: 'utf8'});
-    const listItemTemplate = listItemRegex.exec(index)[1];
+    const listItemMatch = listItemRegex.exec(index);
+    if (!listItemMatch) {
+        throw new Error('Missing $LIST-ITEM-START/$LIST-ITEM-END markers in src/help/index.html');
+    }
+    const listItemTemplate = listItemMatch[1];
     const list = topics.map(({locale, language, help}) => {
         let result = listItemTemplate;
         result = replace(result, '$LOCALE', locale);
