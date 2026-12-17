@@ -9,9 +9,7 @@
     }
 </script>
 
-亲爱的读者，我们投入了大量心血和精力来打造这款应用，让它变得高效易用。您的
-<a data-s="d-help-top" href="https://darkreader.org/support-us" target="_blank">付款</a>
-有助于我们继续改进它，推出新功能和改进。
+本文档将引导您了解 Dark Reader 的主要功能。
 
 - [常见问题](#faq)
 - [联络方式](#contacts)

@@ -10,10 +10,7 @@
 </script>
 
 <div class="intro">
-    Dear Reader,
-    we've put a lot of love and effort into creating this app, making it efficient and easy to use.
-    Your <a data-s="d-help-top" href="https://darkreader.org/support-us" target="_blank">payment</a>
-    helps us continue enhancing it with new features and improvements.
+    This document will guide you through the major features of Dark Reader.
 </div>
 
 - [Quick Guide & FAQ](#video)

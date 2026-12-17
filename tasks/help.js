@@ -51,16 +51,29 @@ function extractDescription(html, fallback) {
     let text = decodeEntities(html
         .replace(/<script[\s\S]*?<\/script>/gi, '')
         .replace(/<style[\s\S]*?<\/style>/gi, '')
+        .replace(/<\/li>/gi, ', ') // comma-separate list items
         .replace(/<[^>]+>/g, ' '))
         .replace(/\s+/g, ' ')
+        .replace(/\s+,/g, ',') // no space before a comma
+        .replace(/(?:,\s*)+/g, ', ') // collapse repeated commas
+        .replace(/^[\s,]+/, '')
         .trim();
     if (!text) {
         return fallback;
     }
     if (text.length > 160) {
-        text = text.substring(0, 160).replace(/\s+\S*$/, '').trim() + '…';
+        const windowText = text.substring(0, 160);
+        const lastDot = windowText.lastIndexOf('. '); // end of a sentence
+        const lastComma = windowText.lastIndexOf(',');
+        if (lastDot >= 0 && lastDot >= lastComma) {
+            text = windowText.substring(0, lastDot + 1); // keep the period
+        } else if (lastComma > 0) {
+            text = windowText.substring(0, lastComma); // drop the dangling item
+        } else {
+            text = windowText.replace(/\s+\S*$/, ''); // fall back to a word boundary
+        }
     }
-    return text;
+    return text.replace(/[\s,]+$/, '');
 }
 
 async function getTopics() {
